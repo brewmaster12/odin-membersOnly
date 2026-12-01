@@ -2,8 +2,9 @@
 const { Router } = require("express")
 const joinclubRouter = Router()
 const joinclubController = require("../controllers/joinclubController")
+const { ensureLoggedIn } = require("../middleware/auth")
 
-joinclubRouter.get("/", joinclubController.renderPage)
-joinclubRouter.post("/", joinclubController.joinclubPost)
+joinclubRouter.get("/", ensureLoggedIn, joinclubController.renderPage)
+joinclubRouter.post("/", ensureLoggedIn, joinclubController.joinclubPost)
 
 module.exports = joinclubRouter;
