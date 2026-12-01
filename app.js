@@ -13,6 +13,7 @@ const signupRouter = require("./routes/signupRouter.js")
 const loginRouter = require("./routes/loginRouter.js")
 const loginController = require("./controllers/loginController.js")
 const joinclubRouter = require("./routes/joinclubRouter.js")
+const newMessageRouter = require("./routes/newMessageRouter.js")
 
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
@@ -32,6 +33,7 @@ app.use("/sign-up", signupRouter);
 app.use("/log-in", loginRouter);
 app.get("/log-out", loginController.logout);
 app.use("/join-the-club", joinclubRouter);
+app.use("/new-message", newMessageRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, (error) => {

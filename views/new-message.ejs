@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New message</title>
+</head>
+<body>
+    <h1>New message</h1>
+
+    <% if (errors.length) { %>
+      <ul>
+        <% errors.forEach(error => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <form action="/new-message" method="POST">
+        <label for="title">Title:</label>
+        <input id="title" name="title" type="text" />
+        <label for="body">Message:</label>
+        <textarea id="body" name="body" placeholder="Start typing here ..."></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
