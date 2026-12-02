@@ -8,9 +8,16 @@
     <ul>
         <% rows.forEach((message) => { %>
             <li>
-                <%= message.username %><br>
-                <%= message.created_at %><br>
-                <%= message.body %>
+                <% if (locals.currentUser && currentUser.membership_status) { %>
+                    <h3>
+                    By <%= message.username %><br>
+                    on <%= message.created_at %><br>
+                    </h3>
+                <% } else { %>
+                    <h3>By Anonymous</h3>
+                <% } %>
+
+                <p><%= message.body %></p>
             </li>
         <% }) %>
     </ul>
