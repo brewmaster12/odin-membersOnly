@@ -14,6 +14,7 @@ const loginRouter = require("./routes/loginRouter.js")
 const loginController = require("./controllers/loginController.js")
 const joinclubRouter = require("./routes/joinclubRouter.js")
 const newMessageRouter = require("./routes/newMessageRouter.js")
+const indexRouter = require("./routes/indexRouter.js")
 
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
@@ -29,6 +30,7 @@ app.use((req, res, next) => {
 });
 
 // routes
+app.use("/", indexRouter);
 app.use("/sign-up", signupRouter);
 app.use("/log-in", loginRouter);
 app.get("/log-out", loginController.logout);
