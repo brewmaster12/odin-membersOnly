@@ -4,4 +4,12 @@ const ensureLoggedIn = (req, res, next) => {
   res.redirect("/log-in");
 };
 
-module.exports = { ensureLoggedIn };
+const ensureAdmin = (req, res, next) => {
+  if (req.isAuthenticated() && req.user.is_admin) return next();
+  res.status(403).send("Forbidden")
+}
+
+module.exports = {
+  ensureLoggedIn,
+  ensureAdmin
+};

@@ -1,0 +1,21 @@
+<!-- views/become-admin.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Become an admin</h1>
+  <% if (errors.length) { %>
+    <ul>
+      <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  <% } %>
+  <form action="/become-admin" method="POST">
+    <label for="passcode">Admin passcode</label>
+    <input id="passcode" name="passcode" type="password" />
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

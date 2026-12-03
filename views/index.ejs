@@ -1,3 +1,4 @@
+<!-- index.ejs -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,6 +19,12 @@
                 <% } %>
 
                 <p><%= message.body %></p>
+
+                <% if (isAdmin) { %>
+                    <form action="/messages/<%= message.id %>/delete" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                <% } %>
             </li>
         <% }) %>
     </ul>
